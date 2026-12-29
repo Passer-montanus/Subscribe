@@ -6,11 +6,23 @@ Subscribe 是一款 macOS 菜单栏应用，可以分别管理两份代理订阅
 
 请准备自己的订阅地址。只有一条链接也可以使用。
 
+**[下载 Subscribe 的 macOS 安装包](https://github.com/Passer-montanus/Subscribe/releases/latest/download/Subscribe-macOS-universal.dmg)** · [ZIP 压缩包](https://github.com/Passer-montanus/Subscribe/releases/latest/download/Subscribe-macOS-universal.zip) · [版本说明与校验值](https://github.com/Passer-montanus/Subscribe/releases/latest)
+
+## 在 macOS 14 或更高版本上安装
+
+1. 下载通用版 DMG。同一个安装包适用于 Apple 芯片和 Intel Mac，无需安装开发工具。
+2. 打开 DMG，把 **Subscribe** 拖到 **Applications（应用程序）**，然后推出磁盘映像。如果下载的是 ZIP，解压后将 **Subscribe.app** 移到「应用程序」。
+3. 从「应用程序」启动 Subscribe，点 **添加订阅**。
+
+**首次打开**　此版本采用本地临时签名，未经 Apple 公证，macOS 可能会阻止打开。请核对发布页的文件校验值，参考 [Apple 安全打开应用的说明](https://support.apple.com/zh-cn/102445) 再决定是否打开。也可以在本机从源码构建。
+
 ![两份模拟订阅的流量和客户端选择界面](docs/dashboard-zh.png)
 
-*下图使用模拟数据。*
+*界面示例使用虚构订阅和模拟流量数据。*
 
-## 构建并打开
+**AI 生成内容说明（AIGC）**　开发过程中使用了 OpenAI Codex 生成代码、测试、图标绘制脚本和文档。图标和界面示例由 Swift 在本机渲染。Subscribe 运行时不调用 AI 服务。
+
+## 从源码构建（可选）
 
 需要 **macOS 14 或更高版本**，并安装包含 Swift 的 Xcode 工具链。在「终端」中运行以下命令。
 
@@ -22,6 +34,8 @@ open .build/Subscribe.app
 ```
 
 构建脚本会按当前架构编译，在本机进行临时签名并验证应用。你可以把 `.build/Subscribe.app` 拷贝到「应用程序」文件夹。系统首选语言为中文时，界面使用简体中文，其他语言默认显示英文。
+
+运行 `./Tools/package.command` 可在 `.build/release/` 生成通用版 DMG、ZIP 和 SHA-256 校验值。
 
 ## 添加第一份订阅
 

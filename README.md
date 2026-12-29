@@ -6,11 +6,23 @@ Subscribe is a macOS menu bar app for two independent proxy subscriptions. Check
 
 You supply the subscription URLs. A single link is enough to get started.
 
+**[Download Subscribe for macOS](https://github.com/Passer-montanus/Subscribe/releases/latest/download/Subscribe-macOS-universal.dmg)** · [ZIP](https://github.com/Passer-montanus/Subscribe/releases/latest/download/Subscribe-macOS-universal.zip) · [Release notes and checksums](https://github.com/Passer-montanus/Subscribe/releases/latest)
+
+## Install on macOS 14 or later
+
+1. Download the universal DMG for Apple silicon and Intel Macs. No developer tools are required.
+2. Open the disk image, drag **Subscribe** to **Applications**, then eject the image. If using the ZIP, extract it and move **Subscribe.app** to **Applications**.
+3. Launch Subscribe from Applications and select **Add subscription**.
+
+**First launch** — This build has an ad hoc signature and has not been notarized by Apple. macOS may block it. Verify the download against the release checksums and review [Apple’s guidance](https://support.apple.com/en-us/102445) before opening it. You can also build locally from source.
+
 ![Subscribe dashboard showing two sample plans](docs/dashboard-en.png)
 
-*Illustration with sample data.*
+*The interface previews use fictional subscriptions and sample data.*
 
-## Build and open
+**AI disclosure** — OpenAI Codex generated code, tests, the icon drawing script and documentation for this project. Swift renders the icon and interface previews locally. Subscribe uses no AI service at runtime.
+
+## Optional build from source
 
 Use a Mac running **macOS 14 or later** with an Xcode toolchain that includes Swift. Run these commands in Terminal.
 
@@ -22,6 +34,8 @@ open .build/Subscribe.app
 ```
 
 The script builds for the current architecture, applies an ad hoc signature and verifies the app. You can copy `.build/Subscribe.app` to your Applications folder. The interface follows your preferred language, with Simplified Chinese for Chinese and English otherwise.
+
+Run `./Tools/package.command` to generate a universal DMG, ZIP and SHA-256 checksums in `.build/release/`.
 
 ## Add your first subscription
 
