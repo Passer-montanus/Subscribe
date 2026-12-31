@@ -1,5 +1,7 @@
 # Subscribe
 
+<!-- profile: Tools / Desktop Apps | Subscribe | Track proxy data usage on macOS -->
+
 **English** · [简体中文配置指南](README.zh-CN.md)
 
 Subscribe is a macOS menu bar app for two independent proxy subscriptions. Check remaining data, copy a client link or show a QR code for your phone. Your proxy client handles connections, routing rules and updates to its node list.
